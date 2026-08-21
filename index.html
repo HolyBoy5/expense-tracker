@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal finance application for recording income and expenses.">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">PERSONAL FINANCE</p>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Record your income and expenses and stay in control of your money.</p>
+      </div>
+      <div class="date-badge" id="currentDate" aria-label="Current date"></div>
+    </header>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card balance-card">
+        <span>Current Balance</span>
+        <strong id="balance">₦0.00</strong>
+        <small id="balanceStatus">No transactions yet</small>
+      </article>
+      <article class="summary-card income-card">
+        <span>Total Income</span>
+        <strong id="totalIncome">₦0.00</strong>
+        <small>Money received</small>
+      </article>
+      <article class="summary-card expense-card">
+        <span>Total Expenses</span>
+        <strong id="totalExpenses">₦0.00</strong>
+        <small>Money spent</small>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NEW ENTRY</p>
+            <h2>Add Transaction</h2>
+          </div>
+        </div>
+
+        <form id="transactionForm" novalidate>
+          <fieldset>
+            <legend>Transaction type</legend>
+            <div class="type-options">
+              <label class="type-option income-option">
+                <input type="radio" name="type" value="income" checked>
+                <span>＋ Income</span>
+              </label>
+              <label class="type-option expense-option">
+                <input type="radio" name="type" value="expense">
+                <span>− Expense</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text" maxlength="60"
+                 placeholder="e.g. Monthly allowance" autocomplete="off" required>
+          <p class="error-message" id="descriptionError"></p>
+
+          <label for="amount">Amount (₦)</label>
+          <input id="amount" name="amount" type="number" min="0.01" step="0.01"
+                 placeholder="0.00" inputmode="decimal" required>
+          <p class="error-message" id="amountError"></p>
+
+          <button class="primary-button" type="submit">Add Transaction</button>
+        </form>
+      </article>
+
+      <article class="panel history-panel">
+        <div class="panel-heading history-heading">
+          <div>
+            <p class="eyebrow">YOUR RECORDS</p>
+            <h2>Transaction History</h2>
+          </div>
+          <button id="clearAllButton" class="text-button" type="button">Clear all</button>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filter transactions">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="income">Income</button>
+          <button class="filter-button" type="button" data-filter="expense">Expenses</button>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">₦</div>
+          <h3>No transactions yet</h3>
+          <p>Add your first income or expense to see it here.</p>
+        </div>
+        <ul id="transactionList" class="transaction-list" aria-live="polite"></ul>
+      </article>
+    </section>
+
+    <footer>Expense Tracker • Data is stored securely in this browser</footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <h2 id="modalTitle">Clear transaction history?</h2>
+      <p>This will permanently remove every saved transaction.</p>
+      <div class="modal-actions">
+        <button id="cancelClear" class="secondary-button" type="button">Cancel</button>
+        <button id="confirmClear" class="danger-button" type="button">Clear all</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
